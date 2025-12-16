@@ -23,19 +23,18 @@ public class GroundIntakeIOSim implements GroundIntakeIO {
   private final double gearing = 100; // 364;//125;//375;//75
   private final Distance armLength = Inches.of(20.544446); // 24.719);
   private final Mass armWeight = Pounds.of(3); // 8.23);//11
-  private final Angle minAngle =
-      Rotations.of(-0.5);
-  private final Angle maxAngle = Rotations.of(0.5);
+  private final Angle minAngle =Rotations.of(GroundIntakeConstants.ControlConstants.visualOffsetRotations);
+  private final Angle maxAngle = Rotations.of(0.3);
   private final Angle startingAngle =
-      Rotations.of(0);
+      Rotations.of(GroundIntakeConstants.ControlConstants.visualOffsetRotations);
   private final SingleJointedArmSim sim =
       new SingleJointedArmSim(
           armMotor,
           gearing,
           SingleJointedArmSim.estimateMOI(armLength.in(Meters), armWeight.in(Kilograms)),
           armLength.in(Meters),
-          minAngle.in(Radians),
-          maxAngle.in(Radians),
+          minAngle.in(Radians),//minAngle.in(Radians)
+          maxAngle.in(Radians),//maxAngle.in(Radians)
           true,
           startingAngle.in(Radians));
   private MutVoltage appliedVolts = new MutVoltage(0, 0, Volts);
@@ -49,7 +48,7 @@ public class GroundIntakeIOSim implements GroundIntakeIO {
     sim.update(0.02);
     inputs.encoderPosition =
         Rotations.convertFrom(sim.getAngleRads(), Radians)
-            + ArmConstants.ControlConstants.visualOffset.magnitude();
+            + GroundIntakeConstants.ControlConstants.visualOffsetRotations;
     inputs.algaeDetected = true;
     inputs.rollerVoltage = 0;
     inputs.rollerCurrent = 0;

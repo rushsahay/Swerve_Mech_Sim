@@ -40,7 +40,9 @@ public class GroundIntakeVisualizer {
     Pose3d groundIntakePose =
         rotateAround(
             groundIntakeMechPose,
-            new Translation3d(),
+            new Translation3d(0.25,
+            -0.35,
+            0.),
             new Rotation3d(0.0, Radians.convertFrom(angleRotations, Rotations), 0.0));
     Logger.recordOutput("GroundIntake/Mechanism3d/", groundIntakePose);
   }

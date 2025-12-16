@@ -44,5 +44,7 @@ public class GroundIntakeConstants {
     public static final double rollerIdlekS = -0.1;
 
     public static final double coastZone = 0.5;
+
+    public static final double visualOffsetRotations = -0.05;
   }
 }
